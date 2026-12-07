@@ -1,5 +1,5 @@
 ---
-title: "AI 에이전트로 PS2 드퀘8을 안드로이드 네이티브로 옮겼다"
+title: "AI 에이전트로 PS2 드퀘8을 안드로이드 네이티브로"
 date: 2026-12-07
 draft: true
 tags: ["PS2", "정적 리컴파일", "Android", "Vulkan", "AI 에이전트", "Claude Code"]
