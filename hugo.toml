@@ -1,7 +1,7 @@
 # ── 사이트 기본 정보 ─────────────────────────────
 baseURL = "https://hollantopia.github.io/"
-locale = "ko-kr"   # (구 languageCode, Hugo 0.158부터 locale로 바뀜)
-defaultContentLanguage = "ko"
+defaultContentLanguage = "ko"          # 한국어가 기본: 주소 앞에 /ko/ 없이 바로
+defaultContentLanguageInSubdir = false # 영어는 /en/ 아래
 # 사이트 제목: 바꾸고 싶으면 아래 따옴표 안만 고치면 된다.
 title = "hollantopia"
 theme = "PaperMod"
@@ -25,7 +25,6 @@ hasCJKLanguage = true   # 한국어 글자 수·읽는 시간 계산용
 
 [params]
   env = "production"
-  description = "hollantopia의 기술 블로그"
   defaultTheme = "auto"   # 다크 모드: 기기 설정 따라감 (auto / light / dark)
   disableThemeToggle = false
   ShowToc = true          # 목차
@@ -39,37 +38,72 @@ hasCJKLanguage = true   # 한국어 글자 수·읽는 시간 계산용
   comments = false        # 댓글: 나중에 결정
   DateFormat = "2006-01-02"
 
-  [params.homeInfoParams]
-    Title = "hollantopia"
-    Content = "만들어 보고 기록하는 기술 블로그."
-
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/hollantopia"
 
-[[menu.main]]
-  identifier = "posts"
-  name = "글"
-  url = "/posts/"
-  weight = 10
+# ── 언어별 설정 ───────────────────────────────────
+# 같은 글의 번역은 같은 폴더에 index.md(한국어) / index.en.md(영어)로 둔다.
+[languages]
+  [languages.ko]
+    locale = "ko-kr"      # (구 languageCode, Hugo 0.158부터 locale)
+    label = "한국어"
+    weight = 1
+    [languages.ko.params]
+      description = "hollantopia의 기술 블로그"
+      [languages.ko.params.homeInfoParams]
+        Title = "hollantopia"
+        Content = "만들어 보고 기록하는 기술 블로그."
+    [[languages.ko.menus.main]]
+      identifier = "posts"
+      name = "글"
+      pageRef = "/posts"
+      weight = 10
+    [[languages.ko.menus.main]]
+      identifier = "archives"
+      name = "보관함"
+      pageRef = "/archives"
+      weight = 20
+    [[languages.ko.menus.main]]
+      identifier = "search"
+      name = "검색"
+      pageRef = "/search"
+      weight = 30
+    [[languages.ko.menus.main]]
+      identifier = "about"
+      name = "소개"
+      pageRef = "/about"
+      weight = 40
 
-[[menu.main]]
-  identifier = "archives"
-  name = "보관함"
-  url = "/archives/"
-  weight = 20
-
-[[menu.main]]
-  identifier = "search"
-  name = "검색"
-  url = "/search/"
-  weight = 30
-
-[[menu.main]]
-  identifier = "about"
-  name = "소개"
-  url = "/about/"
-  weight = 40
+  [languages.en]
+    locale = "en-us"
+    label = "English"
+    weight = 2
+    [languages.en.params]
+      description = "hollantopia's tech blog"
+      [languages.en.params.homeInfoParams]
+        Title = "hollantopia"
+        Content = "A tech blog about building things and writing them down."
+    [[languages.en.menus.main]]
+      identifier = "posts"
+      name = "Posts"
+      pageRef = "/posts"
+      weight = 10
+    [[languages.en.menus.main]]
+      identifier = "archives"
+      name = "Archive"
+      pageRef = "/archives"
+      weight = 20
+    [[languages.en.menus.main]]
+      identifier = "search"
+      name = "Search"
+      pageRef = "/search"
+      weight = 30
+    [[languages.en.menus.main]]
+      identifier = "about"
+      name = "About"
+      pageRef = "/about"
+      weight = 40
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]   # JSON은 검색 기능용
