@@ -52,7 +52,7 @@ But the changed code was jumping to **addresses that don't exist in the ELF** (`
 
 For static recompilation, that is the worst possible combination: code that is invisible before execution appears during execution, and already-translated code gets modified.
 
-The fix was to reproduce ahead of time what would happen at run time. I parsed the installer table at the end of the data file and rebuilt the memory image as it looks after the copy. That image was packaged as a small separate ELF and recompiled alongside the game (26 functions, 0 failures). The single self-modified instruction became a conditional branch: "if memory currently holds the patched value, take the patch path."[^p2] At run time, the recompiled installer is used only when the installer code's hash matches the expected value. Otherwise execution falls through to the original path.
+The fix was to reproduce ahead of time what would happen at run time. I parsed the installer table at the end of the data file and rebuilt the memory image as it looks after the copy. That image was packaged as a small separate ELF and recompiled alongside the game (26 functions = 25 entry points + 1 installer, 0 failures). The single self-modified instruction became a conditional branch: "if memory currently holds the patched value, take the patch path."[^p2] At run time, the recompiled installer is used only when the installer code's hash matches the expected value. Otherwise execution falls through to the original path.
 
 <details>
 <summary>Going deeper: the "29 entry points" that were really 23</summary>
@@ -121,6 +121,8 @@ My first suspect was the GPU. Measurements showed it at about 54% busy, with roo
 
 The hottest spot in the VU1 code was a short chain of instructions attached to every operation that checks whether the fast path is safe. I replaced it with a shorter instruction sequence. The result: **19.2 → 19.75 fps (+2.9%)** in the dialogue scene, and about 12% less VU1 generated-code cost per frame.[^p6b] Honestly, that's a small win.
 
+> These before/after numbers (19.2 → 19.75 fps) were measured in a **campsite dialogue scene** during Phases 6-A and 6-B. The town dialogue figure in the table above (18.9 fps) comes from a different scene, measured later in Phase 6-E, so the two aren't directly comparable.
+
 Most of the effort went into **proving that faster didn't mean different**:
 
 - The old and new checks were compared across all 256 possible input combinations, with 0 mismatches.
@@ -142,7 +144,7 @@ However, those entry points were never called in the captured scenes. So their r
 
 ### Phases and approvals
 
-The work was split into small phases, from Phase 0 (analysis) to Phase 6-E (a safety net before optimization). Every phase followed the same loop:
+The work was split into small phases, from Phase 0 (analysis) to Phase 6-E (a pre-optimization safety net: feature walkthrough, expanded VU1 captures, and per-scene performance baselines). Every phase followed the same loop:
 
 1. I write the **brief**: scope, what not to do, and the definition of done.
 2. The agent does the work and writes a **report**: changed files, numbers, and remaining issues.
@@ -188,13 +190,13 @@ This is a personal research project based on **a disc I own**. I do not distribu
 - PS2Recomp — the PS2 static recompiler and runtime used by DQ8-Recompiled
 - **Lebungkun (레붕쿤)** — the Dragon Quest VIII Korean patch (Korean translation, fonts, patch code, Japanese-voice edition). Patch page: [Lebungkun's workshop](https://lebung.kun1.cloud/resources/dragon-quest-8-ps2/). This post does not distribute the patch. Please get it only from the original page.
 - [FFmpeg](https://ffmpeg.org/) (LGPL-2.1+), [SDL3](https://www.libsdl.org/), [raylib](https://www.raylib.com/), [sse2neon](https://github.com/DLTcollab/sse2neon)
-- Assisted by Claude Code (Anthropic)
+- Built with Claude Code (Anthropic) — the AI coding agent that did most of the implementation
 
 Dragon Quest is a trademark of Square Enix. Copyright in the game screenshots belongs to their respective owners.
 
 [^p0]: Phase 0 report (source analysis and compatibility check)
 [^p1]: Phase 1 report (original vs. patched ELF diff: 3,793 bytes in 109 regions)
-[^p2]: Phase 2 report (26 external patch functions translated, 0 stubs or errors)
+[^p2]: Phase 2 report (26 functions = 25 patch entry points + 1 installer, 0 stubs or errors)
 [^p3]: Phase 3 report (first Android ARM64 build, 0.1.0-alpha)
 [^p4]: Phase 4 report (9 padding and mid-entry spots fixed; fps mix-up corrected)
 [^p5]: Phase 5 report (Vulkan renderer made the default)
@@ -205,5 +207,5 @@ Dragon Quest is a trademark of Square Enix. Copyright in the game screenshots be
 [^p6b]: Phase 6-B report (VU1 check reduction replaced, 0.4.0-alpha)
 [^p6c]: Phase 6-C report (VU1 differential testing tool)
 [^p6d]: Phase 6-D report (248 dialogue inputs), Phase 6-E report (256 field and 247 battle inputs)
-[^p6e]: Phase 6-E report (per-scene performance baseline)
+[^p6e]: Phase 6-E report (pre-optimization safety net: feature walkthrough, expanded VU1 captures, per-scene performance baselines)
 [^p7a]: Phase 7-A design study (overlap ceiling 16–21% when parallelized, realistic gain +10–18% — estimate)
