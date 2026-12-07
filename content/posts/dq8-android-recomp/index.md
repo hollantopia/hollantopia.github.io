@@ -30,7 +30,7 @@ ShowToc: true
 ### 출발점과 목표
 
 - **출발점:** 공개 프로젝트 [DQ8-Recompiled](https://github.com/Sinan-Karakaya/DQ8-Recompiled)(GPL-3.0). 북미판 DQ8을 PC용으로 정적 리컴파일하는 프로젝트다. Android 빌드 구성은 없다.
-- **입력:** 북미판 기반 한글 패치에 일본어 음성까지 넣은 패치판 디스크 이미지. 직접 가지고 있는 디스크에서 뽑았다.
+- **입력:** **레붕쿤**님의 드래곤 퀘스트 VIII 한글 패치(일본어 음성판, 이 작업은 v0.9.12 기준)를 적용한 디스크 이미지. 북미판 원본은 직접 가지고 있는 디스크에서 뽑았다. 패치는 [레붕쿤의 개인 작업실](https://lebung.kun1.cloud/resources/dragon-quest-8-ps2/)에서 받을 수 있다. 대사·메뉴·그림 속 글자까지 옮긴 한국어 번역에, 이벤트 음성을 3DS 일본판 녹음으로 바꾼 버전이다.
 - **목표:** AYN Thor(Snapdragon 8 Gen 2, Adreno 740 GPU, Android 13)에서 Vulkan으로 실행.
 
 한 가지 문제가 있었다. upstream은 순정 북미판만 지원하고, 파일 해시가 다르면 빌드를 거부한다. 한글 패치판은 메인 실행 파일(ELF)이 바뀌어 있어서 그대로는 쓸 수 없었다.[^p0]
@@ -43,7 +43,7 @@ ShowToc: true
 
 그런데 바뀐 코드가 **ELF에 없는 주소**(`0x01F4xxxx`)로 점프하고 있었다. 정체를 추적해 보니 이랬다.
 
-1. 패치 제작자분들은 **게임 데이터 파일(`DATA.DAT`) 끝**에 약 1.2MB를 덧붙여 두었다.
+1. 패치 제작자(레붕쿤님)는 **게임 데이터 파일(`DATA.DAT`) 끝**에 약 1.2MB를 덧붙여 두었다.
 2. 게임이 리소스를 읽을 때 패치된 지점에서 그 리소스 안의 설치 코드로 점프한다.
 3. 설치 코드가 패치 코드를 **실행 중에 메모리로 복사**한다.
 4. 마지막으로 메인 코드의 명령 하나를 **실행 중에 덮어쓴다**(자기수정 코드).
@@ -184,7 +184,7 @@ VU1 코드에서 가장 뜨거운 지점은 연산마다 붙는 "안전한지 �
 
 - [DQ8-Recompiled](https://github.com/Sinan-Karakaya/DQ8-Recompiled) (Sinan-Karakaya, GPL-3.0) — 이 작업의 출발점
 - PS2Recomp — DQ8-Recompiled가 쓰는 PS2 정적 리컴파일러·런타임
-- 한글 패치 제작자분들 — 한국어 번역, 폰트, 패치 코드, 일본어 음성 이식
+- **레붕쿤**님 — 드래곤 퀘스트 VIII 한글 패치(한국어 번역, 폰트, 패치 코드, 일본어 음성판). 패치 배포 페이지: [레붕쿤의 개인 작업실](https://lebung.kun1.cloud/resources/dragon-quest-8-ps2/). 이 글은 패치 파일을 배포하지 않는다. 패치는 반드시 원본 페이지에서 받자.
 - [FFmpeg](https://ffmpeg.org/) (LGPL-2.1+), [SDL3](https://www.libsdl.org/), [raylib](https://www.raylib.com/), [sse2neon](https://github.com/DLTcollab/sse2neon)
 - 작업 보조: Claude Code (Anthropic)
 
