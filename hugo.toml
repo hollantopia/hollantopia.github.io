@@ -1,0 +1,75 @@
+# ── 사이트 기본 정보 ─────────────────────────────
+baseURL = "https://hollantopia.github.io/"
+locale = "ko-kr"   # (구 languageCode, Hugo 0.158부터 locale로 바뀜)
+defaultContentLanguage = "ko"
+# 사이트 제목: 바꾸고 싶으면 아래 따옴표 안만 고치면 된다.
+title = "hollantopia"
+theme = "PaperMod"
+
+enableRobotsTXT = true
+enableEmoji = true
+hasCJKLanguage = true   # 한국어 글자 수·읽는 시간 계산용
+
+[pagination]
+  pagerSize = 10
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true         # 글 안에 <details> 접기 같은 HTML 허용
+  [markup.highlight]
+    noClasses = false     # 코드 하이라이트
+    style = "monokai"
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[params]
+  env = "production"
+  description = "hollantopia의 기술 블로그"
+  defaultTheme = "auto"   # 다크 모드: 기기 설정 따라감 (auto / light / dark)
+  disableThemeToggle = false
+  ShowToc = true          # 목차
+  TocOpen = false
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowShareButtons = false
+  comments = false        # 댓글: 나중에 결정
+  DateFormat = "2006-01-02"
+
+  [params.homeInfoParams]
+    Title = "hollantopia"
+    Content = "만들어 보고 기록하는 기술 블로그."
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/hollantopia"
+
+[[menu.main]]
+  identifier = "posts"
+  name = "글"
+  url = "/posts/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "archives"
+  name = "보관함"
+  url = "/archives/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "search"
+  name = "검색"
+  url = "/search/"
+  weight = 30
+
+[[menu.main]]
+  identifier = "about"
+  name = "소개"
+  url = "/about/"
+  weight = 40
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # JSON은 검색 기능용

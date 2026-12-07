@@ -1,0 +1,10 @@
+public/
+resources/_gen/
+.hugo_build.lock
+# 게임 데이터·빌드 산출물은 절대 올리지 않음
+*.iso
+*.elf
+*.apk
+*.bin
+*.dat
+*.xdelta
