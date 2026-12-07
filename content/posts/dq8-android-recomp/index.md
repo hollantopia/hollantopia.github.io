@@ -1,7 +1,7 @@
 ---
 title: "AI 에이전트로 PS2 드퀘8을 안드로이드 네이티브로"
 date: 2026-12-07
-draft: true
+draft: false
 tags: ["PS2", "정적 리컴파일", "Android", "Vulkan", "AI 에이전트", "Claude Code"]
 summary: "에뮬레이터가 아니라, 한글 패치판 드래곤 퀘스트 VIII의 게임 코드를 ARM64로 다시 컴파일해서 휴대용 기기에서 돌린 기록."
 cover:

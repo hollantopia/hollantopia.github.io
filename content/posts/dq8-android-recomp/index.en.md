@@ -1,7 +1,7 @@
 ---
 title: "PS2 Dragon Quest VIII, Native on Android — With an AI Agent"
 date: 2026-12-07
-draft: true
+draft: false
 tags: ["PS2", "static recompilation", "Android", "Vulkan", "AI agent", "Claude Code"]
 summary: "Not an emulator: the game code of the Korean-patched Dragon Quest VIII, recompiled for ARM64 and running on a handheld."
 cover:
