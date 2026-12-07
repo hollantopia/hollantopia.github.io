@@ -8,6 +8,7 @@ cover:
   image: "01-field-run-vulkan.jpg"
   alt: "AYN Thor에서 실행 중인 드래곤 퀘스트 VIII 필드 화면"
   relative: true
+  hiddenInSingle: true   # 목록에서만 표지로 쓰고, 글 안에서는 본문 첫 사진과 중복되지 않게
 ShowToc: true
 ---
 
